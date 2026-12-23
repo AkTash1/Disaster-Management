@@ -1,0 +1,4786 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Disaster Intelligence Multimodal Platform",
+    "description": "AI-driven multimodal disaster intelligence platform for Uttarakhand testbed providing real-time event aggregation, cascading hazard graphs, and evidence-grounded Q&A.",
+    "version": "1.0.0"
+  },
+  "paths": {
+    "/api/v1/tables": {
+      "get": {
+        "tags": [
+          "Tables & Schema Inspection"
+        ],
+        "summary": "List Tables",
+        "description": "List all 38 database tables defined in schemas/dbdiagram_schema.dbml,\ngrouped by their 8 architectural domains, with live mock record counts.",
+        "operationId": "list_tables_api_v1_tables_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "type": "object",
+                  "title": "Response List Tables Api V1 Tables Get"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/tables/{table_name}": {
+      "get": {
+        "tags": [
+          "Tables & Schema Inspection"
+        ],
+        "summary": "Get Table Details",
+        "description": "Get full column definitions, primary keys, foreign keys, constraints,\nand schema-valid sample records for a specific table.\nReturns 404 if the table does not exist in the 38 DBML tables.",
+        "operationId": "get_table_details_api_v1_tables__table_name__get",
+        "parameters": [
+          {
+            "name": "table_name",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Table Name"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true,
+                  "title": "Response Get Table Details Api V1 Tables  Table Name  Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/overview/summary": {
+      "get": {
+        "tags": [
+          "View 1: Overview"
+        ],
+        "summary": "Get Overview Summary",
+        "description": "Return the 7 core situational KPIs matching image7.png.",
+        "operationId": "get_overview_summary_api_v1_overview_summary_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "type": "object",
+                  "title": "Response Get Overview Summary Api V1 Overview Summary Get"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/overview/alerts": {
+      "get": {
+        "tags": [
+          "View 1: Overview"
+        ],
+        "summary": "Get Active Alerts",
+        "description": "Return stream of active official warnings and alerts with epistemic badges.",
+        "operationId": "get_active_alerts_api_v1_overview_alerts_get",
+        "parameters": [
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "default": 10,
+              "title": "Limit"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "additionalProperties": true
+                  },
+                  "title": "Response Get Active Alerts Api V1 Overview Alerts Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/overview/news": {
+      "get": {
+        "tags": [
+          "View 1: Overview"
+        ],
+        "summary": "Get Latest News",
+        "description": "Return stream of verified and unverified reports and news items.",
+        "operationId": "get_latest_news_api_v1_overview_news_get",
+        "parameters": [
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "default": 10,
+              "title": "Limit"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "additionalProperties": true
+                  },
+                  "title": "Response Get Latest News Api V1 Overview News Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/overview/charts": {
+      "get": {
+        "tags": [
+          "View 1: Overview"
+        ],
+        "summary": "Get Overview Charts",
+        "description": "Return chart datasets matching image7.png (Hazards Donut, Multi-line Trend, Severity Donut).",
+        "operationId": "get_overview_charts_api_v1_overview_charts_get",
+        "parameters": [
+          {
+            "name": "days",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "default": 7,
+              "title": "Days"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true,
+                  "title": "Response Get Overview Charts Api V1 Overview Charts Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/overview/regions": {
+      "get": {
+        "tags": [
+          "View 1: Overview"
+        ],
+        "summary": "Get Top Affected Regions",
+        "description": "Return top 5 affected Uttarakhand districts with risk levels and exposed populations.",
+        "operationId": "get_top_affected_regions_api_v1_overview_regions_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "additionalProperties": true,
+                    "type": "object"
+                  },
+                  "type": "array",
+                  "title": "Response Get Top Affected Regions Api V1 Overview Regions Get"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/overview/recent-events": {
+      "get": {
+        "tags": [
+          "View 1: Overview"
+        ],
+        "summary": "Get Recent Events 24H",
+        "description": "Return unified events recorded in the last 24 hours.",
+        "operationId": "get_recent_events_24h_api_v1_overview_recent_events_get",
+        "parameters": [
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "default": 10,
+              "title": "Limit"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "additionalProperties": true
+                  },
+                  "title": "Response Get Recent Events 24H Api V1 Overview Recent Events Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/overview/data-sources": {
+      "get": {
+        "tags": [
+          "View 1: Overview"
+        ],
+        "summary": "Get Data Sources Status",
+        "description": "Return operational health, latency, and status of external telemetry and satellite feeds.",
+        "operationId": "get_data_sources_status_api_v1_overview_data_sources_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "additionalProperties": true,
+                    "type": "object"
+                  },
+                  "type": "array",
+                  "title": "Response Get Data Sources Status Api V1 Overview Data Sources Get"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/map/layers": {
+      "get": {
+        "tags": [
+          "View 2: Map Explorer"
+        ],
+        "summary": "Get Map Layers",
+        "description": "Return map layer configurations grouped into Events & Alerts and Environmental.",
+        "operationId": "get_map_layers_api_v1_map_layers_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "type": "object",
+                  "title": "Response Get Map Layers Api V1 Map Layers Get"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/map/geojson": {
+      "get": {
+        "tags": [
+          "View 2: Map Explorer"
+        ],
+        "summary": "Get Map Geojson",
+        "description": "Return GeoJSON FeatureCollection of hazard markers, risk zones,\nand monitoring stations filtered by hazard, severity, district, or bounding box.",
+        "operationId": "get_map_geojson_api_v1_map_geojson_get",
+        "parameters": [
+          {
+            "name": "hazard",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Hazard"
+            }
+          },
+          {
+            "name": "severity",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Severity"
+            }
+          },
+          {
+            "name": "district",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "District"
+            }
+          },
+          {
+            "name": "min_lat",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Min Lat"
+            }
+          },
+          {
+            "name": "max_lat",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Max Lat"
+            }
+          },
+          {
+            "name": "min_lon",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Min Lon"
+            }
+          },
+          {
+            "name": "max_lon",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Max Lon"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true,
+                  "title": "Response Get Map Geojson Api V1 Map Geojson Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/map/feed": {
+      "get": {
+        "tags": [
+          "View 2: Map Explorer"
+        ],
+        "summary": "Get Map Feed",
+        "description": "Return right sidebar events & warnings feed filtered by category.",
+        "operationId": "get_map_feed_api_v1_map_feed_get",
+        "parameters": [
+          {
+            "name": "tab",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "pattern": "^(all|events|warnings|risk_alerts)$",
+              "default": "all",
+              "title": "Tab"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "additionalProperties": true
+                  },
+                  "title": "Response Get Map Feed Api V1 Map Feed Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/map/timeline": {
+      "get": {
+        "tags": [
+          "View 2: Map Explorer"
+        ],
+        "summary": "Get Map Timeline",
+        "description": "Return timeline intervals and hazard incident frequency for bottom scrubber.",
+        "operationId": "get_map_timeline_api_v1_map_timeline_get",
+        "parameters": [
+          {
+            "name": "interval",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "default": "hourly",
+              "title": "Interval"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true,
+                  "title": "Response Get Map Timeline Api V1 Map Timeline Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/map/summary": {
+      "get": {
+        "tags": [
+          "View 2: Map Explorer"
+        ],
+        "summary": "Get Location Summary",
+        "description": "Return detailed situational summary card for the selected point or administrative zone.",
+        "operationId": "get_location_summary_api_v1_map_summary_get",
+        "parameters": [
+          {
+            "name": "lat",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "number",
+              "default": 30.498,
+              "title": "Lat"
+            }
+          },
+          {
+            "name": "lon",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "number",
+              "default": 79.049,
+              "title": "Lon"
+            }
+          },
+          {
+            "name": "district",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": "Rudraprayag",
+              "title": "District"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true,
+                  "title": "Response Get Location Summary Api V1 Map Summary Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/events": {
+      "get": {
+        "tags": [
+          "View 3: Unified Events"
+        ],
+        "summary": "List Events",
+        "description": "Return 6 KPI metric cards and list of unified disaster events with filters.",
+        "operationId": "list_events_api_v1_events_get",
+        "parameters": [
+          {
+            "name": "hazard",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Hazard"
+            }
+          },
+          {
+            "name": "region",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Region"
+            }
+          },
+          {
+            "name": "severity",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Severity"
+            }
+          },
+          {
+            "name": "verification",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Verification"
+            }
+          },
+          {
+            "name": "search",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Search"
+            }
+          },
+          {
+            "name": "status",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Status"
+            }
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "default": 1,
+              "title": "Page"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "default": 20,
+              "title": "Limit"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true,
+                  "title": "Response List Events Api V1 Events Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/events/{event_id}": {
+      "get": {
+        "tags": [
+          "View 3: Unified Events"
+        ],
+        "summary": "Get Event Detail",
+        "description": "Return comprehensive event detail matching image4.png\n(e.g. Landslide in Rudraprayag EV-LSD-2026-10-09-001).",
+        "operationId": "get_event_detail_api_v1_events__event_id__get",
+        "parameters": [
+          {
+            "name": "event_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Event Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true,
+                  "title": "Response Get Event Detail Api V1 Events  Event Id  Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/events/{event_id}/sub-tabs/{tab}": {
+      "get": {
+        "tags": [
+          "View 3: Unified Events"
+        ],
+        "summary": "Get Event Subtab",
+        "description": "Return specific sub-tab payload for the event detail view.",
+        "operationId": "get_event_subtab_api_v1_events__event_id__sub_tabs__tab__get",
+        "parameters": [
+          {
+            "name": "event_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Event Id"
+            }
+          },
+          {
+            "name": "tab",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Tab"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true,
+                  "title": "Response Get Event Subtab Api V1 Events  Event Id  Sub Tabs  Tab  Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/modality-events": {
+      "get": {
+        "tags": [
+          "View 4: Modality Events"
+        ],
+        "summary": "List Modality Events",
+        "description": "Return 8 modality KPI cards and filterable list of modality-level detections.",
+        "operationId": "list_modality_events_api_v1_modality_events_get",
+        "parameters": [
+          {
+            "name": "modality",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Modality"
+            }
+          },
+          {
+            "name": "hazard",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Hazard"
+            }
+          },
+          {
+            "name": "classification",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Classification"
+            }
+          },
+          {
+            "name": "search",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Search"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true,
+                  "title": "Response List Modality Events Api V1 Modality Events Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/modality-events/{modality_event_id}": {
+      "get": {
+        "tags": [
+          "View 4: Modality Events"
+        ],
+        "summary": "Get Modality Event Detail",
+        "description": "Return comprehensive modality event detail matching image8.png\n(e.g. Heavy Rainfall Detection ME-WTH-2026-10-09-001).",
+        "operationId": "get_modality_event_detail_api_v1_modality_events__modality_event_id__get",
+        "parameters": [
+          {
+            "name": "modality_event_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Modality Event Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true,
+                  "title": "Response Get Modality Event Detail Api V1 Modality Events  Modality Event Id  Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/event-groups": {
+      "get": {
+        "tags": [
+          "View 5: Event Groups / Episodes"
+        ],
+        "summary": "List Event Groups",
+        "description": "Return 5 episode KPI cards and list of cascading disaster episodes.",
+        "operationId": "list_event_groups_api_v1_event_groups_get",
+        "parameters": [
+          {
+            "name": "status",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Status"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true,
+                  "title": "Response List Event Groups Api V1 Event Groups Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/event-groups/{id}": {
+      "get": {
+        "tags": [
+          "View 5: Event Groups / Episodes"
+        ],
+        "summary": "Get Event Group Detail",
+        "description": "Return full episode detail + horizontal relationship graph nodes & edges\nfor SVG DAG matching image9.png (dynamically returned for the requested episode).",
+        "operationId": "get_event_group_detail_api_v1_event_groups__id__get",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true,
+                  "title": "Response Get Event Group Detail Api V1 Event Groups  Id  Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/reports": {
+      "get": {
+        "tags": [
+          "View 6: Reports & Evidence"
+        ],
+        "summary": "List Reports",
+        "description": "Return 5 KPI cards and filterable list of reports with verification badges and language tags.",
+        "operationId": "list_reports_api_v1_reports_get",
+        "parameters": [
+          {
+            "name": "source_type",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Source Type"
+            }
+          },
+          {
+            "name": "verification",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Verification"
+            }
+          },
+          {
+            "name": "hazard",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Hazard"
+            }
+          },
+          {
+            "name": "region",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Region"
+            }
+          },
+          {
+            "name": "language",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Language"
+            }
+          },
+          {
+            "name": "search",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Search"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true,
+                  "title": "Response List Reports Api V1 Reports Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/reports/{id}": {
+      "get": {
+        "tags": [
+          "View 6: Reports & Evidence"
+        ],
+        "summary": "Get Report Detail",
+        "description": "Return report detail panel with dual-language toggle (English + Hindi),\nkey points, photo gallery, and source reliability checklist matching image10.png.",
+        "operationId": "get_report_detail_api_v1_reports__id__get",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true,
+                  "title": "Response Get Report Detail Api V1 Reports  Id  Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/history/summary": {
+      "get": {
+        "tags": [
+          "View 7: History & Trends"
+        ],
+        "summary": "Get History Summary",
+        "description": "Return 6 historical KPI summary cards matching image1.png.",
+        "operationId": "get_history_summary_api_v1_history_summary_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "type": "object",
+                  "title": "Response Get History Summary Api V1 History Summary Get"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/history/trends": {
+      "get": {
+        "tags": [
+          "View 7: History & Trends"
+        ],
+        "summary": "Get Historical Trends",
+        "description": "Return stacked bar chart dataset over 10 years or 12 months for 4 major hazards.",
+        "operationId": "get_historical_trends_api_v1_history_trends_get",
+        "parameters": [
+          {
+            "name": "granularity",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "pattern": "^(yearly|monthly)$",
+              "default": "yearly",
+              "title": "Granularity"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true,
+                  "title": "Response Get Historical Trends Api V1 History Trends Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/history/seasonal": {
+      "get": {
+        "tags": [
+          "View 7: History & Trends"
+        ],
+        "summary": "Get Seasonal Patterns",
+        "description": "Return 12-month multi-line seasonal pattern across rainfall and hazard frequency.",
+        "operationId": "get_seasonal_patterns_api_v1_history_seasonal_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "additionalProperties": true,
+                    "type": "object"
+                  },
+                  "type": "array",
+                  "title": "Response Get Seasonal Patterns Api V1 History Seasonal Get"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/history/landslides": {
+      "get": {
+        "tags": [
+          "View 7: History & Trends"
+        ],
+        "summary": "Get Landslide Inventory",
+        "description": "Return GeoJSON FeatureCollection of historical landslide scars from Bhuvan/GSI inventory.",
+        "operationId": "get_landslide_inventory_api_v1_history_landslides_get",
+        "parameters": [
+          {
+            "name": "district",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "District"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true,
+                  "title": "Response Get Landslide Inventory Api V1 History Landslides Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/history/regional-distribution": {
+      "get": {
+        "tags": [
+          "View 7: History & Trends"
+        ],
+        "summary": "Get Regional Distribution",
+        "description": "Return horizontal stacked bar chart by Uttarakhand district for all 13 districts.",
+        "operationId": "get_regional_distribution_api_v1_history_regional_distribution_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "additionalProperties": true,
+                    "type": "object"
+                  },
+                  "type": "array",
+                  "title": "Response Get Regional Distribution Api V1 History Regional Distribution Get"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/history/compare": {
+      "get": {
+        "tags": [
+          "View 7: History & Trends"
+        ],
+        "summary": "Compare Past Events",
+        "description": "Return side-by-side comparison widget of past vs current disaster episode.",
+        "operationId": "compare_past_events_api_v1_history_compare_get",
+        "parameters": [
+          {
+            "name": "event_a",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "default": "2023_Rudraprayag",
+              "title": "Event A"
+            }
+          },
+          {
+            "name": "event_b",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "default": "2026_Basukedar",
+              "title": "Event B"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true,
+                  "title": "Response Compare Past Events Api V1 History Compare Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/preparedness/summary": {
+      "get": {
+        "tags": [
+          "View 8: Preparedness & Response"
+        ],
+        "summary": "Get Preparedness Summary",
+        "description": "Return 4 KPI cards with 'Last verified' dates matching image2.png.",
+        "operationId": "get_preparedness_summary_api_v1_preparedness_summary_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "type": "object",
+                  "title": "Response Get Preparedness Summary Api V1 Preparedness Summary Get"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/preparedness/shelters": {
+      "get": {
+        "tags": [
+          "View 8: Preparedness & Response"
+        ],
+        "summary": "List Shelters",
+        "description": "Return searchable list of relief shelters with capacity, occupancy, and coordinates.",
+        "operationId": "list_shelters_api_v1_preparedness_shelters_get",
+        "parameters": [
+          {
+            "name": "search",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Search"
+            }
+          },
+          {
+            "name": "status",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Status"
+            }
+          },
+          {
+            "name": "district",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "District"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "additionalProperties": true
+                  },
+                  "title": "Response List Shelters Api V1 Preparedness Shelters Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/preparedness/directory": {
+      "get": {
+        "tags": [
+          "View 8: Preparedness & Response"
+        ],
+        "summary": "Get Preparedness Directory",
+        "description": "Return categorized 3-column directory: Emergency Contacts, Relief Resources, and Multilingual Guidance.",
+        "operationId": "get_preparedness_directory_api_v1_preparedness_directory_get",
+        "parameters": [
+          {
+            "name": "category",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "pattern": "^(all|contacts|resources|guidance)$",
+              "default": "all",
+              "title": "Category"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true,
+                  "title": "Response Get Preparedness Directory Api V1 Preparedness Directory Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/ask/suggested": {
+      "get": {
+        "tags": [
+          "View 9: Ask (Evidence-Grounded Q&A)"
+        ],
+        "summary": "Get Suggested Questions",
+        "description": "Return the 5 default suggested questions matching image5.png.",
+        "operationId": "get_suggested_questions_api_v1_ask_suggested_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "type": "object",
+                  "title": "Response Get Suggested Questions Api V1 Ask Suggested Get"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/ask/query": {
+      "post": {
+        "tags": [
+          "View 9: Ask (Evidence-Grounded Q&A)"
+        ],
+        "summary": "Submit Ask Query",
+        "description": "Execute evidence-grounded Q&A returning structured response categorized into:\nFact (green), Inference (orange), and Prediction (purple) sections with inline citations [1]\u2013[6].",
+        "operationId": "submit_ask_query_api_v1_ask_query_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AskQueryRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "type": "object",
+                  "title": "Response Submit Ask Query Api V1 Ask Query Post"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/my-area/watchlist": {
+      "get": {
+        "tags": [
+          "View 10: My Area & Settings"
+        ],
+        "summary": "Get Watchlist",
+        "description": "Return pinned districts in watchlist and list of available districts.",
+        "operationId": "get_watchlist_api_v1_my_area_watchlist_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "type": "object",
+                  "title": "Response Get Watchlist Api V1 My Area Watchlist Get"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "View 10: My Area & Settings"
+        ],
+        "summary": "Add To Watchlist",
+        "description": "Add a district to the user's pinned watchlist.",
+        "operationId": "add_to_watchlist_api_v1_my_area_watchlist_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AddRegionRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "type": "object",
+                  "title": "Response Add To Watchlist Api V1 My Area Watchlist Post"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/my-area/watchlist/{district_code}": {
+      "delete": {
+        "tags": [
+          "View 10: My Area & Settings"
+        ],
+        "summary": "Remove From Watchlist",
+        "description": "Remove a district from the user's pinned watchlist by code or name.",
+        "operationId": "remove_from_watchlist_api_v1_my_area_watchlist__district_code__delete",
+        "parameters": [
+          {
+            "name": "district_code",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "District Code"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true,
+                  "title": "Response Remove From Watchlist Api V1 My Area Watchlist  District Code  Delete"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/my-area/settings": {
+      "get": {
+        "tags": [
+          "View 10: My Area & Settings"
+        ],
+        "summary": "Get Settings",
+        "description": "Return user configuration preferences (notifications, display, map, account).",
+        "operationId": "get_settings_api_v1_my_area_settings_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "type": "object",
+                  "title": "Response Get Settings Api V1 My Area Settings Get"
+                }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "View 10: My Area & Settings"
+        ],
+        "summary": "Update Settings",
+        "description": "Update user configuration preferences safely without corrupting nested dictionaries.",
+        "operationId": "update_settings_api_v1_my_area_settings_put",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "additionalProperties": true,
+                "type": "object",
+                "title": "Updates"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "type": "object",
+                  "title": "Response Update Settings Api V1 My Area Settings Put"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/auth/me": {
+      "get": {
+        "tags": [
+          "Auth & 6-Role RBAC (SRS v3.0)"
+        ],
+        "summary": "Get authenticated user & active RBAC clearance",
+        "description": "Returns the current operator profile, clearance level (LVL 1\u20135), allowed routes,\nand executable action permissions. In production Django DRF, derives role from JWT Bearer token.",
+        "operationId": "get_current_session_api_v1_auth_me_get",
+        "parameters": [
+          {
+            "name": "X-Active-Role",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "enum": [
+                "authority",
+                "analyst",
+                "response",
+                "researcher",
+                "data-admin",
+                "citizen"
+              ],
+              "type": "string",
+              "default": "authority",
+              "title": "X-Active-Role"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UserSessionResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/roles": {
+      "get": {
+        "tags": [
+          "Auth & 6-Role RBAC (SRS v3.0)"
+        ],
+        "summary": "List all 6 SRS v3.0 stakeholder roles",
+        "description": "Returns the canonical 6-role RBAC matrix defined in SRS v3.0.",
+        "operationId": "list_roles_api_v1_roles_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/RoleDefinition"
+                  },
+                  "type": "array",
+                  "title": "Response List Roles Api V1 Roles Get"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/roles/{role_id}/permissions": {
+      "get": {
+        "tags": [
+          "Auth & 6-Role RBAC (SRS v3.0)"
+        ],
+        "summary": "Get RBAC route & action contract for a role",
+        "description": "Returns allowed frontend routes and API actions for a single role ID.",
+        "operationId": "get_role_permissions_api_v1_roles__role_id__permissions_get",
+        "parameters": [
+          {
+            "name": "role_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Role Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RoleDefinition"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/hazards/summary": {
+      "get": {
+        "tags": [
+          "HM-01: Hazard Monitoring & Hydro-Met"
+        ],
+        "summary": "HM-01 executive telemetry KPIs",
+        "description": "Returns the 4 HM-01 executive KPI cards with explicit SRS v3.0 data lineage tags.",
+        "operationId": "get_hazard_summary_api_v1_hazards_summary_get",
+        "parameters": [
+          {
+            "name": "catchment",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Filter by river basin, e.g. Mandakini, Alaknanda",
+              "title": "Catchment"
+            },
+            "description": "Filter by river basin, e.g. Mandakini, Alaknanda"
+          },
+          {
+            "name": "window",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "enum": [
+                "6h",
+                "24h",
+                "72h"
+              ],
+              "type": "string",
+              "default": "24h",
+              "title": "Window"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HazardSummaryResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/hazards/stations": {
+      "get": {
+        "tags": [
+          "HM-01: Hazard Monitoring & Hydro-Met"
+        ],
+        "summary": "List hydro-met AWS/CWC telemetry stations",
+        "description": "Lists active IMD AWS and CWC river stations for the HM-01 Leaflet map and filter bar.",
+        "operationId": "list_hazard_stations_api_v1_hazards_stations_get",
+        "parameters": [
+          {
+            "name": "catchment",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Catchment"
+            }
+          },
+          {
+            "name": "district",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "District"
+            }
+          },
+          {
+            "name": "status",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Status"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/TelemetryStation"
+                  },
+                  "title": "Response List Hazard Stations Api V1 Hazards Stations Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/hazards/stations/{station_id}/hydrograph": {
+      "get": {
+        "tags": [
+          "HM-01: Hazard Monitoring & Hydro-Met"
+        ],
+        "summary": "Dual-axis rainfall & river stage hydrograph time series",
+        "description": "Powers the HM-01 Chart.js dual-axis hydrograph (`yRain` mm/hr bars vs. `yStage` m line + Warning/Danger overlays).",
+        "operationId": "get_station_hydrograph_api_v1_hazards_stations__station_id__hydrograph_get",
+        "parameters": [
+          {
+            "name": "station_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Station Id"
+            }
+          },
+          {
+            "name": "window",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "enum": [
+                "6h",
+                "24h",
+                "72h"
+              ],
+              "type": "string",
+              "default": "24h",
+              "title": "Window"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HydrographResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/hazards/catchments": {
+      "get": {
+        "tags": [
+          "HM-01: Hazard Monitoring & Hydro-Met"
+        ],
+        "summary": "Catchment polygons & predictive runoff risk gauges",
+        "description": "Returns catchment risk indices (Flash Flood, Slope Saturation, GLOF) and bounding boxes for HM-01.",
+        "operationId": "list_catchment_alerts_api_v1_hazards_catchments_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/CatchmentAlert"
+                  },
+                  "type": "array",
+                  "title": "Response List Catchment Alerts Api V1 Hazards Catchments Get"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/hazards/stations/{station_id}/thresholds": {
+      "patch": {
+        "tags": [
+          "HM-01: Hazard Monitoring & Hydro-Met"
+        ],
+        "summary": "Calibrate station warning/danger thresholds (Analyst LVL 4+ / Admin LVL 5)",
+        "description": "Allows Hazard Analysts (LVL 4) and Authorities/Admins (LVL 5) to update station breach thresholds.",
+        "operationId": "calibrate_station_thresholds_api_v1_hazards_stations__station_id__thresholds_patch",
+        "parameters": [
+          {
+            "name": "station_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Station Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ThresholdCalibrationRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ThresholdCalibrationResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/social/summary": {
+      "get": {
+        "tags": [
+          "SMI-01: Social Media Intelligence"
+        ],
+        "summary": "SMI-01 executive social intelligence KPIs",
+        "description": "Returns the 4 SMI-01 KPI cards (24h posts, verified SOS, road closures, quarantined rumors).",
+        "operationId": "get_social_summary_api_v1_social_summary_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SocialSummaryResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/social/posts": {
+      "get": {
+        "tags": [
+          "SMI-01: Social Media Intelligence"
+        ],
+        "summary": "6-facet filtered bilingual citizen SOS stream",
+        "description": "Powers the SMI-01 bilingual post triage stream with 6-dimensional server/client filtering.",
+        "operationId": "list_social_posts_api_v1_social_posts_get",
+        "parameters": [
+          {
+            "name": "cluster_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Cluster Id"
+            }
+          },
+          {
+            "name": "urgency",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Urgency"
+            }
+          },
+          {
+            "name": "language",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Language"
+            }
+          },
+          {
+            "name": "verification_status",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Verification Status"
+            }
+          },
+          {
+            "name": "corridor",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Corridor"
+            }
+          },
+          {
+            "name": "keyword",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Keyword"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 200,
+              "minimum": 1,
+              "default": 25,
+              "title": "Limit"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/SocialPost"
+                  },
+                  "title": "Response List Social Posts Api V1 Social Posts Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/social/hotspots": {
+      "get": {
+        "tags": [
+          "SMI-01: Social Media Intelligence"
+        ],
+        "summary": "DBSCAN geospatial SOS distress clusters",
+        "description": "Powers the SMI-01 pulsing Leaflet hotspot map across NH-58, NH-107, and Kedarnath corridors.",
+        "operationId": "list_social_hotspots_api_v1_social_hotspots_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/HotspotCluster"
+                  },
+                  "type": "array",
+                  "title": "Response List Social Hotspots Api V1 Social Hotspots Get"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/social/rumors": {
+      "get": {
+        "tags": [
+          "SMI-01: Social Media Intelligence"
+        ],
+        "summary": "Quarantined viral rumors & PIB fact-checks",
+        "description": "Returns quarantined misinformation items and counter-alert statuses for SMI-01.",
+        "operationId": "list_quarantined_rumors_api_v1_social_rumors_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/RumorEntry"
+                  },
+                  "type": "array",
+                  "title": "Response List Quarantined Rumors Api V1 Social Rumors Get"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/social/posts/{post_id}/verify": {
+      "post": {
+        "tags": [
+          "SMI-01: Social Media Intelligence"
+        ],
+        "summary": "Verify or escalate a citizen SOS report (Response/Authority LVL 4+)",
+        "description": "RBAC-gated tactical verification toggle for Emergency Response Teams (LVL 4) and Authorities (LVL 5).",
+        "operationId": "verify_social_post_api_v1_social_posts__post_id__verify_post",
+        "parameters": [
+          {
+            "name": "post_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Post Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/VerifyPostRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SocialPost"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/social/dispatch": {
+      "post": {
+        "tags": [
+          "SMI-01: Social Media Intelligence"
+        ],
+        "summary": "Dispatch SDRF/BRO unit or Counter-Rumor CAP alert (LVL 4+)",
+        "description": "Dispatches field tactical units (SDRF/BRO/NDRF) or counter-rumor advisories directly from SMI-01.",
+        "operationId": "dispatch_response_unit_api_v1_social_dispatch_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DispatchRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DispatchResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/multimodal/events/{event_id}/dossier": {
+      "get": {
+        "tags": [
+          "MEI-01: Multimodal Event Dossier"
+        ],
+        "summary": "5-stream multimodal fusion dossier for MEI-01",
+        "description": "Target endpoint for 1-click drill-downs from HM-01 and SMI-01 into MEI-01.",
+        "operationId": "get_multimodal_dossier_api_v1_multimodal_events__event_id__dossier_get",
+        "parameters": [
+          {
+            "name": "event_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Event Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MultimodalDossierResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/multimodal/events/{event_id}/knowledge-graph": {
+      "get": {
+        "tags": [
+          "MEI-01: Multimodal Event Dossier"
+        ],
+        "summary": "Cross-modality Knowledge Graph (nodes & edges)",
+        "description": "Powers the MEI-01 Cross-Modality Knowledge Graph linking 6 entity classes.",
+        "operationId": "get_event_knowledge_graph_api_v1_multimodal_events__event_id__knowledge_graph_get",
+        "parameters": [
+          {
+            "name": "event_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Event Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/KnowledgeGraphResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/multimodal/events/{event_id}/sitrep/export": {
+      "post": {
+        "tags": [
+          "MEI-01: Multimodal Event Dossier"
+        ],
+        "summary": "Generate & sign JSON/Markdown SitRep (Authority LVL 5 / Researcher Read-Only)",
+        "description": "Generates a structured, sign-off-ready Situation Report from the 5-stream MEI-01 dossier.",
+        "operationId": "export_sitrep_api_v1_multimodal_events__event_id__sitrep_export_post",
+        "parameters": [
+          {
+            "name": "event_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Event Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SitRepExportRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SitRepExportResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/command/decisions": {
+      "get": {
+        "tags": [
+          "RAC-01: Command Hub & Audit Log"
+        ],
+        "summary": "List executable decision cards by role",
+        "description": "Returns role-scoped actionable decision cards for RAC-01.",
+        "operationId": "list_decisions_api_v1_command_decisions_get",
+        "parameters": [
+          {
+            "name": "role_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Filter decisions for a specific SRS v3.0 role",
+              "title": "Role Id"
+            },
+            "description": "Filter decisions for a specific SRS v3.0 role"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/DecisionCard"
+                  },
+                  "title": "Response List Decisions Api V1 Command Decisions Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/command/decisions/{decision_id}/execute": {
+      "post": {
+        "tags": [
+          "RAC-01: Command Hub & Audit Log"
+        ],
+        "summary": "Execute an RBAC-governed decision & append audit log",
+        "description": "Executes a decision card and writes an immutable timestamped entry to the Decision Audit Log.",
+        "operationId": "execute_decision_api_v1_command_decisions__decision_id__execute_post",
+        "parameters": [
+          {
+            "name": "decision_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Decision Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ExecuteDecisionRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AuditLogEntry"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/command/audit-logs": {
+      "get": {
+        "tags": [
+          "RAC-01: Command Hub & Audit Log"
+        ],
+        "summary": "Retrieve signed decision audit trail",
+        "description": "Returns chronological immutable executive & tactical decision audit records.",
+        "operationId": "list_audit_logs_api_v1_command_audit_logs_get",
+        "parameters": [
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 500,
+              "minimum": 1,
+              "default": 50,
+              "title": "Limit"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/AuditLogEntry"
+                  },
+                  "title": "Response List Audit Logs Api V1 Command Audit Logs Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/command/pipeline-health": {
+      "get": {
+        "tags": [
+          "RAC-01: Command Hub & Audit Log"
+        ],
+        "summary": "Production pipeline infrastructure telemetry (Data Admin LVL 5)",
+        "description": "Contract for Data Administrator (LVL 5) monitoring Django, PostgreSQL 17/PostGIS/TimescaleDB, MinIO, Celery/Redis & Kafka.",
+        "operationId": "get_pipeline_health_api_v1_command_pipeline_health_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/PipelineServiceHealth"
+                  },
+                  "type": "array",
+                  "title": "Response Get Pipeline Health Api V1 Command Pipeline Health Get"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/health": {
+      "get": {
+        "tags": [
+          "Health"
+        ],
+        "summary": "Health Check",
+        "description": "Health check endpoint confirming server operational status.",
+        "operationId": "health_check_health_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "AddRegionRequest": {
+        "properties": {
+          "district_lgd_code": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "District Lgd Code"
+          },
+          "district_name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "District Name"
+          }
+        },
+        "type": "object",
+        "title": "AddRegionRequest"
+      },
+      "AskQueryRequest": {
+        "properties": {
+          "query": {
+            "type": "string",
+            "title": "Query"
+          },
+          "context_event_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Context Event Id"
+          }
+        },
+        "type": "object",
+        "required": [
+          "query"
+        ],
+        "title": "AskQueryRequest"
+      },
+      "AuditLogEntry": {
+        "properties": {
+          "log_id": {
+            "type": "string",
+            "title": "Log Id"
+          },
+          "timestamp_iso": {
+            "type": "string",
+            "title": "Timestamp Iso"
+          },
+          "role_id": {
+            "type": "string",
+            "title": "Role Id"
+          },
+          "decision_id": {
+            "type": "string",
+            "title": "Decision Id"
+          },
+          "decision_title": {
+            "type": "string",
+            "title": "Decision Title"
+          },
+          "selected_param": {
+            "type": "string",
+            "title": "Selected Param"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "EXECUTED",
+              "REJECTED"
+            ],
+            "title": "Status",
+            "default": "EXECUTED"
+          },
+          "signature": {
+            "type": "string",
+            "title": "Signature",
+            "default": "A. Kanojia"
+          }
+        },
+        "type": "object",
+        "required": [
+          "log_id",
+          "timestamp_iso",
+          "role_id",
+          "decision_id",
+          "decision_title",
+          "selected_param"
+        ],
+        "title": "AuditLogEntry"
+      },
+      "CatchmentAlert": {
+        "properties": {
+          "catchment_id": {
+            "type": "string",
+            "title": "Catchment Id"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "district": {
+            "type": "string",
+            "title": "District"
+          },
+          "alert_level": {
+            "type": "string",
+            "enum": [
+              "Red",
+              "Orange",
+              "Yellow",
+              "Green"
+            ],
+            "title": "Alert Level"
+          },
+          "flash_flood_prob_pct": {
+            "type": "integer",
+            "maximum": 100.0,
+            "minimum": 0.0,
+            "title": "Flash Flood Prob Pct"
+          },
+          "slope_saturation_pct": {
+            "type": "integer",
+            "maximum": 100.0,
+            "minimum": 0.0,
+            "title": "Slope Saturation Pct"
+          },
+          "glof_risk_pct": {
+            "type": "integer",
+            "maximum": 100.0,
+            "minimum": 0.0,
+            "title": "Glof Risk Pct"
+          },
+          "lineage": {
+            "type": "string",
+            "enum": [
+              "LIVE-SENSOR",
+              "HISTORICAL",
+              "FORECAST",
+              "AI-ESTIMATED",
+              "REMOTE-SENSED",
+              "SIMULATED"
+            ],
+            "title": "Lineage",
+            "default": "AI-ESTIMATED"
+          },
+          "linked_event_id": {
+            "type": "string",
+            "title": "Linked Event Id"
+          },
+          "polygon_bbox": {
+            "items": {
+              "type": "number"
+            },
+            "type": "array",
+            "title": "Polygon Bbox",
+            "description": "[min_lon, min_lat, max_lon, max_lat]"
+          }
+        },
+        "type": "object",
+        "required": [
+          "catchment_id",
+          "name",
+          "district",
+          "alert_level",
+          "flash_flood_prob_pct",
+          "slope_saturation_pct",
+          "glof_risk_pct",
+          "linked_event_id",
+          "polygon_bbox"
+        ],
+        "title": "CatchmentAlert"
+      },
+      "DecisionCard": {
+        "properties": {
+          "decision_id": {
+            "type": "string",
+            "title": "Decision Id",
+            "examples": [
+              "DEC-AUTH-01"
+            ]
+          },
+          "role_id": {
+            "type": "string",
+            "enum": [
+              "authority",
+              "analyst",
+              "response",
+              "researcher",
+              "data-admin",
+              "citizen"
+            ],
+            "title": "Role Id"
+          },
+          "title": {
+            "type": "string",
+            "title": "Title"
+          },
+          "category": {
+            "type": "string",
+            "title": "Category"
+          },
+          "urgency": {
+            "type": "string",
+            "title": "Urgency"
+          },
+          "target_view": {
+            "type": "string",
+            "title": "Target View"
+          },
+          "event_id": {
+            "type": "string",
+            "title": "Event Id"
+          },
+          "telemetry_snapshot": {
+            "type": "string",
+            "title": "Telemetry Snapshot"
+          },
+          "param_label": {
+            "type": "string",
+            "title": "Param Label"
+          },
+          "param_options": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Param Options"
+          },
+          "expected_outcome": {
+            "type": "string",
+            "title": "Expected Outcome"
+          }
+        },
+        "type": "object",
+        "required": [
+          "decision_id",
+          "role_id",
+          "title",
+          "category",
+          "urgency",
+          "target_view",
+          "event_id",
+          "telemetry_snapshot",
+          "param_label",
+          "param_options",
+          "expected_outcome"
+        ],
+        "title": "DecisionCard"
+      },
+      "DispatchRequest": {
+        "properties": {
+          "post_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Post Id"
+          },
+          "cluster_id": {
+            "type": "string",
+            "title": "Cluster Id"
+          },
+          "unit_type": {
+            "type": "string",
+            "enum": [
+              "SDRF",
+              "BRO",
+              "NDRF",
+              "CAP_COUNTER_RUMOR"
+            ],
+            "title": "Unit Type"
+          },
+          "corridor": {
+            "type": "string",
+            "title": "Corridor"
+          },
+          "priority": {
+            "type": "string",
+            "enum": [
+              "IMMEDIATE",
+              "HIGH",
+              "STANDARD"
+            ],
+            "title": "Priority",
+            "default": "IMMEDIATE"
+          },
+          "notes": {
+            "type": "string",
+            "minLength": 3,
+            "title": "Notes"
+          }
+        },
+        "type": "object",
+        "required": [
+          "cluster_id",
+          "unit_type",
+          "corridor",
+          "notes"
+        ],
+        "title": "DispatchRequest"
+      },
+      "DispatchResponse": {
+        "properties": {
+          "dispatch_id": {
+            "type": "string",
+            "title": "Dispatch Id"
+          },
+          "status": {
+            "type": "string",
+            "title": "Status",
+            "default": "DISPATCHED"
+          },
+          "unit_type": {
+            "type": "string",
+            "title": "Unit Type"
+          },
+          "cluster_id": {
+            "type": "string",
+            "title": "Cluster Id"
+          },
+          "corridor": {
+            "type": "string",
+            "title": "Corridor"
+          },
+          "authorized_by": {
+            "type": "string",
+            "title": "Authorized By",
+            "default": "Ashutosh Kanojia (LVL 4+)"
+          },
+          "timestamp_iso": {
+            "type": "string",
+            "title": "Timestamp Iso",
+            "default": "2026-10-24T18:35:00Z"
+          }
+        },
+        "type": "object",
+        "required": [
+          "dispatch_id",
+          "unit_type",
+          "cluster_id",
+          "corridor"
+        ],
+        "title": "DispatchResponse"
+      },
+      "EvidenceStreamCard": {
+        "properties": {
+          "stream_id": {
+            "type": "string",
+            "enum": [
+              "hydrology",
+              "satellite",
+              "social",
+              "sitrep",
+              "infrastructure"
+            ],
+            "title": "Stream Id"
+          },
+          "title": {
+            "type": "string",
+            "title": "Title"
+          },
+          "lineage": {
+            "type": "string",
+            "title": "Lineage"
+          },
+          "confidence_pct": {
+            "type": "integer",
+            "maximum": 100.0,
+            "minimum": 0.0,
+            "title": "Confidence Pct"
+          },
+          "summary": {
+            "type": "string",
+            "title": "Summary"
+          },
+          "key_metrics": {
+            "additionalProperties": {
+              "type": "string"
+            },
+            "type": "object",
+            "title": "Key Metrics"
+          }
+        },
+        "type": "object",
+        "required": [
+          "stream_id",
+          "title",
+          "lineage",
+          "confidence_pct",
+          "summary",
+          "key_metrics"
+        ],
+        "title": "EvidenceStreamCard"
+      },
+      "ExecuteDecisionRequest": {
+        "properties": {
+          "role_id": {
+            "type": "string",
+            "enum": [
+              "authority",
+              "analyst",
+              "response",
+              "researcher",
+              "data-admin",
+              "citizen"
+            ],
+            "title": "Role Id"
+          },
+          "selected_param": {
+            "type": "string",
+            "minLength": 3,
+            "title": "Selected Param"
+          },
+          "notes": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Notes"
+          }
+        },
+        "type": "object",
+        "required": [
+          "role_id",
+          "selected_param"
+        ],
+        "title": "ExecuteDecisionRequest"
+      },
+      "HTTPValidationError": {
+        "properties": {
+          "detail": {
+            "items": {
+              "$ref": "#/components/schemas/ValidationError"
+            },
+            "type": "array",
+            "title": "Detail"
+          }
+        },
+        "type": "object",
+        "title": "HTTPValidationError"
+      },
+      "HazardKpiCard": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "title": {
+            "type": "string",
+            "title": "Title"
+          },
+          "value": {
+            "type": "string",
+            "title": "Value"
+          },
+          "subtext": {
+            "type": "string",
+            "title": "Subtext"
+          },
+          "lineage": {
+            "type": "string",
+            "enum": [
+              "LIVE-SENSOR",
+              "HISTORICAL",
+              "FORECAST",
+              "AI-ESTIMATED",
+              "REMOTE-SENSED",
+              "SIMULATED"
+            ],
+            "title": "Lineage"
+          },
+          "severity": {
+            "type": "string",
+            "enum": [
+              "critical",
+              "high",
+              "warning",
+              "normal"
+            ],
+            "title": "Severity"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "title",
+          "value",
+          "subtext",
+          "lineage",
+          "severity"
+        ],
+        "title": "HazardKpiCard"
+      },
+      "HazardSummaryResponse": {
+        "properties": {
+          "state": {
+            "type": "string",
+            "title": "State",
+            "default": "Uttarakhand"
+          },
+          "last_updated": {
+            "type": "string",
+            "title": "Last Updated"
+          },
+          "active_stations": {
+            "type": "integer",
+            "title": "Active Stations"
+          },
+          "total_stations": {
+            "type": "integer",
+            "title": "Total Stations"
+          },
+          "catchments_in_alert": {
+            "type": "integer",
+            "title": "Catchments In Alert"
+          },
+          "peak_1h_rainfall_mm": {
+            "type": "number",
+            "title": "Peak 1H Rainfall Mm"
+          },
+          "rivers_above_danger": {
+            "type": "integer",
+            "title": "Rivers Above Danger"
+          },
+          "kpis": {
+            "items": {
+              "$ref": "#/components/schemas/HazardKpiCard"
+            },
+            "type": "array",
+            "title": "Kpis"
+          }
+        },
+        "type": "object",
+        "required": [
+          "last_updated",
+          "active_stations",
+          "total_stations",
+          "catchments_in_alert",
+          "peak_1h_rainfall_mm",
+          "rivers_above_danger",
+          "kpis"
+        ],
+        "title": "HazardSummaryResponse"
+      },
+      "HotspotCluster": {
+        "properties": {
+          "cluster_id": {
+            "type": "string",
+            "title": "Cluster Id",
+            "examples": [
+              "CLU-NH58-BYASI"
+            ]
+          },
+          "label": {
+            "type": "string",
+            "title": "Label",
+            "examples": [
+              "Byasi \u2013 Kaudiyala Stretch (NH-58, KM 31)"
+            ]
+          },
+          "corridor": {
+            "type": "string",
+            "title": "Corridor",
+            "examples": [
+              "NH-58"
+            ]
+          },
+          "district": {
+            "type": "string",
+            "title": "District",
+            "examples": [
+              "Tehri Garhwal"
+            ]
+          },
+          "lat": {
+            "type": "number",
+            "title": "Lat"
+          },
+          "lon": {
+            "type": "number",
+            "title": "Lon"
+          },
+          "urgency": {
+            "type": "string",
+            "enum": [
+              "Urgent SOS / Trapped",
+              "Roadblock",
+              "Medical",
+              "Rumor"
+            ],
+            "title": "Urgency"
+          },
+          "post_count": {
+            "type": "integer",
+            "title": "Post Count"
+          },
+          "confidence_pct": {
+            "type": "integer",
+            "maximum": 100.0,
+            "minimum": 0.0,
+            "title": "Confidence Pct"
+          },
+          "lineage": {
+            "type": "string",
+            "enum": [
+              "LIVE-INGESTION",
+              "AI-ESTIMATED",
+              "UNVERIFIED-CITIZEN",
+              "FACT-CHECKED",
+              "OFFICIAL-GROUND-TRUTH"
+            ],
+            "title": "Lineage",
+            "default": "AI-ESTIMATED"
+          },
+          "linked_event_id": {
+            "type": "string",
+            "title": "Linked Event Id"
+          }
+        },
+        "type": "object",
+        "required": [
+          "cluster_id",
+          "label",
+          "corridor",
+          "district",
+          "lat",
+          "lon",
+          "urgency",
+          "post_count",
+          "confidence_pct",
+          "linked_event_id"
+        ],
+        "title": "HotspotCluster"
+      },
+      "HydrographResponse": {
+        "properties": {
+          "station_id": {
+            "type": "string",
+            "title": "Station Id"
+          },
+          "station_name": {
+            "type": "string",
+            "title": "Station Name"
+          },
+          "catchment": {
+            "type": "string",
+            "title": "Catchment"
+          },
+          "warning_level_m": {
+            "type": "number",
+            "title": "Warning Level M"
+          },
+          "danger_level_m": {
+            "type": "number",
+            "title": "Danger Level M"
+          },
+          "rainfall_trigger_mm_hr": {
+            "type": "number",
+            "title": "Rainfall Trigger Mm Hr",
+            "default": 64.5
+          },
+          "lineage_rainfall": {
+            "type": "string",
+            "enum": [
+              "LIVE-SENSOR",
+              "HISTORICAL",
+              "FORECAST",
+              "AI-ESTIMATED",
+              "REMOTE-SENSED",
+              "SIMULATED"
+            ],
+            "title": "Lineage Rainfall",
+            "default": "LIVE-SENSOR"
+          },
+          "lineage_stage": {
+            "type": "string",
+            "enum": [
+              "LIVE-SENSOR",
+              "HISTORICAL",
+              "FORECAST",
+              "AI-ESTIMATED",
+              "REMOTE-SENSED",
+              "SIMULATED"
+            ],
+            "title": "Lineage Stage",
+            "default": "LIVE-SENSOR"
+          },
+          "hourly_labels": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Hourly Labels"
+          },
+          "hourly_rain_mm": {
+            "items": {
+              "type": "number"
+            },
+            "type": "array",
+            "title": "Hourly Rain Mm"
+          },
+          "hourly_stage_m": {
+            "items": {
+              "type": "number"
+            },
+            "type": "array",
+            "title": "Hourly Stage M"
+          }
+        },
+        "type": "object",
+        "required": [
+          "station_id",
+          "station_name",
+          "catchment",
+          "warning_level_m",
+          "danger_level_m",
+          "hourly_labels",
+          "hourly_rain_mm",
+          "hourly_stage_m"
+        ],
+        "title": "HydrographResponse"
+      },
+      "KnowledgeGraphEdge": {
+        "properties": {
+          "source": {
+            "type": "string",
+            "title": "Source"
+          },
+          "target": {
+            "type": "string",
+            "title": "Target"
+          },
+          "relation": {
+            "type": "string",
+            "title": "Relation"
+          },
+          "epistemic_type": {
+            "type": "string",
+            "enum": [
+              "confirmed",
+              "inferred",
+              "reported",
+              "possible"
+            ],
+            "title": "Epistemic Type"
+          }
+        },
+        "type": "object",
+        "required": [
+          "source",
+          "target",
+          "relation",
+          "epistemic_type"
+        ],
+        "title": "KnowledgeGraphEdge"
+      },
+      "KnowledgeGraphNode": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "entity_type": {
+            "type": "string",
+            "enum": [
+              "Catchment",
+              "Sensor",
+              "SAR_Polygon",
+              "Social_Cluster",
+              "Highway",
+              "Shelter",
+              "Event"
+            ],
+            "title": "Entity Type"
+          },
+          "label": {
+            "type": "string",
+            "title": "Label"
+          },
+          "status": {
+            "type": "string",
+            "title": "Status"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "entity_type",
+          "label",
+          "status"
+        ],
+        "title": "KnowledgeGraphNode"
+      },
+      "KnowledgeGraphResponse": {
+        "properties": {
+          "event_id": {
+            "type": "string",
+            "title": "Event Id"
+          },
+          "nodes": {
+            "items": {
+              "$ref": "#/components/schemas/KnowledgeGraphNode"
+            },
+            "type": "array",
+            "title": "Nodes"
+          },
+          "edges": {
+            "items": {
+              "$ref": "#/components/schemas/KnowledgeGraphEdge"
+            },
+            "type": "array",
+            "title": "Edges"
+          }
+        },
+        "type": "object",
+        "required": [
+          "event_id",
+          "nodes",
+          "edges"
+        ],
+        "title": "KnowledgeGraphResponse"
+      },
+      "MultimodalDossierResponse": {
+        "properties": {
+          "event_id": {
+            "type": "string",
+            "title": "Event Id"
+          },
+          "event_title": {
+            "type": "string",
+            "title": "Event Title"
+          },
+          "district": {
+            "type": "string",
+            "title": "District"
+          },
+          "severity": {
+            "type": "string",
+            "enum": [
+              "Critical",
+              "High",
+              "Moderate",
+              "Low"
+            ],
+            "title": "Severity"
+          },
+          "fusion_confidence_pct": {
+            "type": "number",
+            "title": "Fusion Confidence Pct"
+          },
+          "corroborated_streams": {
+            "type": "integer",
+            "title": "Corroborated Streams"
+          },
+          "total_streams": {
+            "type": "integer",
+            "title": "Total Streams",
+            "default": 5
+          },
+          "streams": {
+            "items": {
+              "$ref": "#/components/schemas/EvidenceStreamCard"
+            },
+            "type": "array",
+            "title": "Streams"
+          },
+          "timeline": {
+            "items": {
+              "$ref": "#/components/schemas/TimelineEntry"
+            },
+            "type": "array",
+            "title": "Timeline"
+          },
+          "cascade_risk_24h": {
+            "additionalProperties": {
+              "type": "integer"
+            },
+            "type": "object",
+            "title": "Cascade Risk 24H"
+          }
+        },
+        "type": "object",
+        "required": [
+          "event_id",
+          "event_title",
+          "district",
+          "severity",
+          "fusion_confidence_pct",
+          "corroborated_streams",
+          "streams",
+          "timeline",
+          "cascade_risk_24h"
+        ],
+        "title": "MultimodalDossierResponse"
+      },
+      "PipelineServiceHealth": {
+        "properties": {
+          "service": {
+            "type": "string",
+            "title": "Service"
+          },
+          "layer": {
+            "type": "string",
+            "enum": [
+              "Ingestion",
+              "Storage",
+              "Streaming",
+              "Workers",
+              "Database"
+            ],
+            "title": "Layer"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "healthy",
+              "degraded",
+              "quarantined"
+            ],
+            "title": "Status"
+          },
+          "latency_ms": {
+            "type": "integer",
+            "title": "Latency Ms"
+          },
+          "details": {
+            "type": "string",
+            "title": "Details"
+          }
+        },
+        "type": "object",
+        "required": [
+          "service",
+          "layer",
+          "status",
+          "latency_ms",
+          "details"
+        ],
+        "title": "PipelineServiceHealth"
+      },
+      "RoleDefinition": {
+        "properties": {
+          "role_id": {
+            "type": "string",
+            "enum": [
+              "authority",
+              "analyst",
+              "response",
+              "researcher",
+              "data-admin",
+              "citizen"
+            ],
+            "title": "Role Id",
+            "examples": [
+              "authority"
+            ]
+          },
+          "role_title": {
+            "type": "string",
+            "title": "Role Title",
+            "examples": [
+              "Disaster Management Authority"
+            ]
+          },
+          "authority_level": {
+            "type": "string",
+            "title": "Authority Level",
+            "examples": [
+              "LEVEL 5 \u00b7 EXECUTIVE COMMAND"
+            ]
+          },
+          "clearance_level": {
+            "type": "integer",
+            "maximum": 5.0,
+            "minimum": 1.0,
+            "title": "Clearance Level",
+            "examples": [
+              5
+            ]
+          },
+          "sla_target": {
+            "type": "string",
+            "title": "Sla Target",
+            "examples": [
+              "Immediate (< 5 mins)"
+            ]
+          },
+          "default_view": {
+            "type": "string",
+            "title": "Default View",
+            "examples": [
+              "multimodal-intelligence"
+            ]
+          },
+          "allowed_views": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Allowed Views"
+          },
+          "allowed_actions": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Allowed Actions"
+          },
+          "suppress_internal_alerts": {
+            "type": "boolean",
+            "title": "Suppress Internal Alerts",
+            "default": false
+          }
+        },
+        "type": "object",
+        "required": [
+          "role_id",
+          "role_title",
+          "authority_level",
+          "clearance_level",
+          "sla_target",
+          "default_view",
+          "allowed_views",
+          "allowed_actions"
+        ],
+        "title": "RoleDefinition"
+      },
+      "RumorEntry": {
+        "properties": {
+          "rumor_id": {
+            "type": "string",
+            "title": "Rumor Id"
+          },
+          "claim_summary": {
+            "type": "string",
+            "title": "Claim Summary"
+          },
+          "origin_platform": {
+            "type": "string",
+            "title": "Origin Platform"
+          },
+          "virality_count": {
+            "type": "integer",
+            "title": "Virality Count"
+          },
+          "fact_check_verdict": {
+            "type": "string",
+            "enum": [
+              "DEBUNKED",
+              "MISLEADING_OLD_MEDIA",
+              "UNDER_REVIEW"
+            ],
+            "title": "Fact Check Verdict"
+          },
+          "verified_by": {
+            "type": "string",
+            "title": "Verified By",
+            "default": "PIB Fact Check / USDMA SEOC"
+          },
+          "counter_advisory_status": {
+            "type": "string",
+            "enum": [
+              "ISSUED",
+              "PENDING"
+            ],
+            "title": "Counter Advisory Status"
+          },
+          "lineage": {
+            "type": "string",
+            "enum": [
+              "LIVE-INGESTION",
+              "AI-ESTIMATED",
+              "UNVERIFIED-CITIZEN",
+              "FACT-CHECKED",
+              "OFFICIAL-GROUND-TRUTH"
+            ],
+            "title": "Lineage",
+            "default": "FACT-CHECKED"
+          }
+        },
+        "type": "object",
+        "required": [
+          "rumor_id",
+          "claim_summary",
+          "origin_platform",
+          "virality_count",
+          "fact_check_verdict",
+          "counter_advisory_status"
+        ],
+        "title": "RumorEntry"
+      },
+      "SitRepExportRequest": {
+        "properties": {
+          "format": {
+            "type": "string",
+            "enum": [
+              "markdown",
+              "json"
+            ],
+            "title": "Format",
+            "default": "markdown"
+          },
+          "distribution_tier": {
+            "type": "string",
+            "enum": [
+              "tier1_statutory",
+              "internal_command",
+              "public_bulletin"
+            ],
+            "title": "Distribution Tier",
+            "default": "tier1_statutory"
+          },
+          "sign_off_officer": {
+            "type": "string",
+            "title": "Sign Off Officer",
+            "default": "Ashutosh Kanojia"
+          }
+        },
+        "type": "object",
+        "title": "SitRepExportRequest"
+      },
+      "SitRepExportResponse": {
+        "properties": {
+          "sitrep_id": {
+            "type": "string",
+            "title": "Sitrep Id"
+          },
+          "event_id": {
+            "type": "string",
+            "title": "Event Id"
+          },
+          "format": {
+            "type": "string",
+            "enum": [
+              "markdown",
+              "json"
+            ],
+            "title": "Format"
+          },
+          "signed_by": {
+            "type": "string",
+            "title": "Signed By"
+          },
+          "generated_at": {
+            "type": "string",
+            "title": "Generated At"
+          },
+          "content": {
+            "type": "string",
+            "title": "Content"
+          }
+        },
+        "type": "object",
+        "required": [
+          "sitrep_id",
+          "event_id",
+          "format",
+          "signed_by",
+          "generated_at",
+          "content"
+        ],
+        "title": "SitRepExportResponse"
+      },
+      "SocialPost": {
+        "properties": {
+          "post_id": {
+            "type": "string",
+            "title": "Post Id",
+            "examples": [
+              "SOC-2026-001"
+            ]
+          },
+          "cluster_id": {
+            "type": "string",
+            "title": "Cluster Id"
+          },
+          "handle": {
+            "type": "string",
+            "title": "Handle",
+            "examples": [
+              "@pahadi_yatayat_uk"
+            ]
+          },
+          "platform": {
+            "type": "string",
+            "enum": [
+              "X/Twitter",
+              "Citizen Helpline 1070",
+              "WhatsApp SEOC",
+              "Telegram",
+              "Local News RSS"
+            ],
+            "title": "Platform"
+          },
+          "language": {
+            "type": "string",
+            "enum": [
+              "Hindi",
+              "Garhwali/Kumaoni",
+              "English"
+            ],
+            "title": "Language"
+          },
+          "urgency": {
+            "type": "string",
+            "enum": [
+              "Urgent SOS / Trapped",
+              "Roadblock",
+              "Medical",
+              "Rumor"
+            ],
+            "title": "Urgency"
+          },
+          "corridor": {
+            "type": "string",
+            "title": "Corridor"
+          },
+          "location_label": {
+            "type": "string",
+            "title": "Location Label"
+          },
+          "timestamp_iso": {
+            "type": "string",
+            "title": "Timestamp Iso"
+          },
+          "original_text": {
+            "type": "string",
+            "title": "Original Text"
+          },
+          "english_translation": {
+            "type": "string",
+            "title": "English Translation"
+          },
+          "confidence_pct": {
+            "type": "integer",
+            "maximum": 100.0,
+            "minimum": 0.0,
+            "title": "Confidence Pct"
+          },
+          "verification_status": {
+            "type": "string",
+            "enum": [
+              "Verified Corroborated",
+              "AI Triaged",
+              "Unverified",
+              "Quarantined Rumor"
+            ],
+            "title": "Verification Status"
+          },
+          "corroborated_reports": {
+            "type": "integer",
+            "title": "Corroborated Reports"
+          },
+          "keywords": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Keywords"
+          },
+          "lineage": {
+            "type": "string",
+            "enum": [
+              "LIVE-INGESTION",
+              "AI-ESTIMATED",
+              "UNVERIFIED-CITIZEN",
+              "FACT-CHECKED",
+              "OFFICIAL-GROUND-TRUTH"
+            ],
+            "title": "Lineage"
+          },
+          "linked_event_id": {
+            "type": "string",
+            "title": "Linked Event Id"
+          }
+        },
+        "type": "object",
+        "required": [
+          "post_id",
+          "cluster_id",
+          "handle",
+          "platform",
+          "language",
+          "urgency",
+          "corridor",
+          "location_label",
+          "timestamp_iso",
+          "original_text",
+          "english_translation",
+          "confidence_pct",
+          "verification_status",
+          "corroborated_reports",
+          "keywords",
+          "lineage",
+          "linked_event_id"
+        ],
+        "title": "SocialPost"
+      },
+      "SocialSummaryResponse": {
+        "properties": {
+          "posts_24h": {
+            "type": "integer",
+            "title": "Posts 24H"
+          },
+          "posts_delta_1h": {
+            "type": "integer",
+            "title": "Posts Delta 1H"
+          },
+          "verified_sos": {
+            "type": "integer",
+            "title": "Verified Sos"
+          },
+          "corroboration_pct": {
+            "type": "number",
+            "title": "Corroboration Pct"
+          },
+          "road_closures_reported": {
+            "type": "integer",
+            "title": "Road Closures Reported"
+          },
+          "quarantined_rumors": {
+            "type": "integer",
+            "title": "Quarantined Rumors"
+          },
+          "counter_alerts_issued": {
+            "type": "integer",
+            "title": "Counter Alerts Issued"
+          },
+          "last_updated": {
+            "type": "string",
+            "title": "Last Updated"
+          }
+        },
+        "type": "object",
+        "required": [
+          "posts_24h",
+          "posts_delta_1h",
+          "verified_sos",
+          "corroboration_pct",
+          "road_closures_reported",
+          "quarantined_rumors",
+          "counter_alerts_issued",
+          "last_updated"
+        ],
+        "title": "SocialSummaryResponse"
+      },
+      "TelemetryStation": {
+        "properties": {
+          "station_id": {
+            "type": "string",
+            "title": "Station Id",
+            "examples": [
+              "UK-RUD-04"
+            ]
+          },
+          "name": {
+            "type": "string",
+            "title": "Name",
+            "examples": [
+              "Basukedar / Kedarnath AWS+CWC"
+            ]
+          },
+          "catchment": {
+            "type": "string",
+            "title": "Catchment",
+            "examples": [
+              "Mandakini"
+            ]
+          },
+          "district": {
+            "type": "string",
+            "title": "District",
+            "examples": [
+              "Rudraprayag"
+            ]
+          },
+          "source_agency": {
+            "type": "string",
+            "enum": [
+              "IMD AWS",
+              "CWC FFS",
+              "ISRO MOSDAC",
+              "GSI"
+            ],
+            "title": "Source Agency"
+          },
+          "lat": {
+            "type": "number",
+            "title": "Lat"
+          },
+          "lon": {
+            "type": "number",
+            "title": "Lon"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "critical",
+              "warning",
+              "normal",
+              "quarantined"
+            ],
+            "title": "Status"
+          },
+          "lineage": {
+            "type": "string",
+            "enum": [
+              "LIVE-SENSOR",
+              "HISTORICAL",
+              "FORECAST",
+              "AI-ESTIMATED",
+              "REMOTE-SENSED",
+              "SIMULATED"
+            ],
+            "title": "Lineage"
+          },
+          "rainfall_1h_mm": {
+            "type": "number",
+            "title": "Rainfall 1H Mm"
+          },
+          "river_level_m": {
+            "type": "number",
+            "title": "River Level M"
+          },
+          "warning_level_m": {
+            "type": "number",
+            "title": "Warning Level M"
+          },
+          "danger_level_m": {
+            "type": "number",
+            "title": "Danger Level M"
+          },
+          "discharge_cumecs": {
+            "type": "number",
+            "title": "Discharge Cumecs"
+          },
+          "linked_event_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Linked Event Id",
+            "default": "EV-2026-0814-FLD"
+          }
+        },
+        "type": "object",
+        "required": [
+          "station_id",
+          "name",
+          "catchment",
+          "district",
+          "source_agency",
+          "lat",
+          "lon",
+          "status",
+          "lineage",
+          "rainfall_1h_mm",
+          "river_level_m",
+          "warning_level_m",
+          "danger_level_m",
+          "discharge_cumecs"
+        ],
+        "title": "TelemetryStation"
+      },
+      "ThresholdCalibrationRequest": {
+        "properties": {
+          "warning_level_m": {
+            "type": "number",
+            "exclusiveMinimum": 0.0,
+            "title": "Warning Level M"
+          },
+          "danger_level_m": {
+            "type": "number",
+            "exclusiveMinimum": 0.0,
+            "title": "Danger Level M"
+          },
+          "rainfall_trigger_mm_hr": {
+            "type": "number",
+            "exclusiveMinimum": 0.0,
+            "title": "Rainfall Trigger Mm Hr",
+            "default": 64.5
+          },
+          "calibration_note": {
+            "type": "string",
+            "minLength": 5,
+            "title": "Calibration Note"
+          }
+        },
+        "type": "object",
+        "required": [
+          "warning_level_m",
+          "danger_level_m",
+          "calibration_note"
+        ],
+        "title": "ThresholdCalibrationRequest"
+      },
+      "ThresholdCalibrationResponse": {
+        "properties": {
+          "station_id": {
+            "type": "string",
+            "title": "Station Id"
+          },
+          "status": {
+            "type": "string",
+            "title": "Status",
+            "default": "CALIBRATED"
+          },
+          "warning_level_m": {
+            "type": "number",
+            "title": "Warning Level M"
+          },
+          "danger_level_m": {
+            "type": "number",
+            "title": "Danger Level M"
+          },
+          "rainfall_trigger_mm_hr": {
+            "type": "number",
+            "title": "Rainfall Trigger Mm Hr"
+          },
+          "calibrated_by": {
+            "type": "string",
+            "title": "Calibrated By",
+            "default": "Ashutosh Kanojia (LVL 4+)"
+          },
+          "calibration_note": {
+            "type": "string",
+            "title": "Calibration Note"
+          }
+        },
+        "type": "object",
+        "required": [
+          "station_id",
+          "warning_level_m",
+          "danger_level_m",
+          "rainfall_trigger_mm_hr",
+          "calibration_note"
+        ],
+        "title": "ThresholdCalibrationResponse"
+      },
+      "TimelineEntry": {
+        "properties": {
+          "offset": {
+            "type": "string",
+            "title": "Offset",
+            "examples": [
+              "T-04h 15m"
+            ]
+          },
+          "timestamp_iso": {
+            "type": "string",
+            "title": "Timestamp Iso"
+          },
+          "stream": {
+            "type": "string",
+            "enum": [
+              "hydrology",
+              "satellite",
+              "social",
+              "sitrep",
+              "infrastructure"
+            ],
+            "title": "Stream"
+          },
+          "title": {
+            "type": "string",
+            "title": "Title"
+          },
+          "lineage": {
+            "type": "string",
+            "title": "Lineage"
+          }
+        },
+        "type": "object",
+        "required": [
+          "offset",
+          "timestamp_iso",
+          "stream",
+          "title",
+          "lineage"
+        ],
+        "title": "TimelineEntry"
+      },
+      "UserSessionResponse": {
+        "properties": {
+          "user_id": {
+            "type": "string",
+            "title": "User Id",
+            "examples": [
+              "usr-ak-001"
+            ]
+          },
+          "full_name": {
+            "type": "string",
+            "title": "Full Name",
+            "examples": [
+              "Ashutosh Kanojia"
+            ]
+          },
+          "initials": {
+            "type": "string",
+            "title": "Initials",
+            "examples": [
+              "AK"
+            ]
+          },
+          "active_role": {
+            "$ref": "#/components/schemas/RoleDefinition"
+          },
+          "jwt_contract_note": {
+            "type": "string",
+            "title": "Jwt Contract Note",
+            "default": "In Django DRF production, role_id & clearance_level are verified via signed JWT Bearer claims."
+          }
+        },
+        "type": "object",
+        "required": [
+          "user_id",
+          "full_name",
+          "initials",
+          "active_role"
+        ],
+        "title": "UserSessionResponse"
+      },
+      "ValidationError": {
+        "properties": {
+          "loc": {
+            "items": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "integer"
+                }
+              ]
+            },
+            "type": "array",
+            "title": "Location"
+          },
+          "msg": {
+            "type": "string",
+            "title": "Message"
+          },
+          "type": {
+            "type": "string",
+            "title": "Error Type"
+          },
+          "input": {
+            "title": "Input"
+          },
+          "ctx": {
+            "type": "object",
+            "title": "Context"
+          }
+        },
+        "type": "object",
+        "required": [
+          "loc",
+          "msg",
+          "type"
+        ],
+        "title": "ValidationError"
+      },
+      "VerifyPostRequest": {
+        "properties": {
+          "verified": {
+            "type": "boolean",
+            "title": "Verified",
+            "default": true
+          },
+          "verifier_note": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Verifier Note",
+            "default": "Corroborated with SDRF ground unit"
+          }
+        },
+        "type": "object",
+        "title": "VerifyPostRequest"
+      }
+    }
+  }
+}
